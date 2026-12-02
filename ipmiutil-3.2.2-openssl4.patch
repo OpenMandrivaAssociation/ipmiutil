@@ -1,0 +1,52 @@
+OpenSSL 4 has the same opaque EVP_CIPHER_CTX as 1.1 and 3. The
+version probe only recognized 1.1 and 3, and it missed cooker because
+the openssl-devel package name is not provided.
+diff -up ipmiutil-3.2.2/configure.ac.openssl4 ipmiutil-3.2.2/configure.ac
+--- ipmiutil-3.2.2/configure.ac.openssl4
++++ ipmiutil-3.2.2/configure.ac
+@@ -435,7 +435,10 @@
+ 		sslver=`rpm -q openssl-devel |cut -f3 -d'-' |cut -f1-2 -d'.'`
+ 	fi
+ 	if test "$sslver" = ""; then
+-		sslver=`openssl version |awk '{ print $2 }'|cut -f1-2 -d'.'`
++		sslver=`openssl version 2>/dev/null |awk '{ print $2 }'|cut -f1-2 -d'.'`
++	fi
++	if test "$sslver" = ""; then
++		sslver=`pkg-config --modversion openssl 2>/dev/null |cut -f1-2 -d.`
+ 	fi
+ 	sslrel=`echo $sslver |cut -f1 -d. `
+ 	if test "$sslver" = "1.1"; then
+@@ -443,7 +446,7 @@
+ 		MD2_CFLAGS="-DSKIP_MD2 -DSSL11"
+ 		sslnew=1
+ 	fi
+-	if test "$sslrel" = "3"; then
++	if test "$sslrel" = "3" -o "$sslrel" -ge 4 2>/dev/null; then
+ 		echo "Detected openssl-$sslver" 
+ 		MD2_CFLAGS="-DSKIP_MD2 -DSSL11"
+ 		sslnew=1
+diff -up ipmiutil-3.2.2/configure.openssl4 ipmiutil-3.2.2/configure
+--- ipmiutil-3.2.2/configure.openssl4
++++ ipmiutil-3.2.2/configure
+@@ -13402,7 +13402,10 @@
+ 		sslver=`rpm -q openssl-devel |cut -f3 -d'-' |cut -f1-2 -d'.'`
+ 	fi
+ 	if test "$sslver" = ""; then
+-		sslver=`openssl version |awk '{ print $2 }'|cut -f1-2 -d'.'`
++		sslver=`openssl version 2>/dev/null |awk '{ print $2 }'|cut -f1-2 -d'.'`
++	fi
++	if test "$sslver" = ""; then
++		sslver=`pkg-config --modversion openssl 2>/dev/null |cut -f1-2 -d.`
+ 	fi
+ 	sslrel=`echo $sslver |cut -f1 -d. `
+ 	if test "$sslver" = "1.1"; then
+@@ -13410,7 +13413,7 @@
+ 		MD2_CFLAGS="-DSKIP_MD2 -DSSL11"
+ 		sslnew=1
+ 	fi
+-	if test "$sslrel" = "3"; then
++	if test "$sslrel" = "3" -o "$sslrel" -ge 4 2>/dev/null; then
+ 		echo "Detected openssl-$sslver"
+ 		MD2_CFLAGS="-DSKIP_MD2 -DSSL11"
+ 		sslnew=1
+ 	fi
