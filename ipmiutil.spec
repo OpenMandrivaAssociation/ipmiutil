@@ -52,6 +52,10 @@ useful for building custom IPMI applications.
 
 %prep
 %autosetup -p1
+# The patch leaves configure.ac newer than the generated files, so make
+# reruns aclocal and autoconf. That pulls libtool 2.5.4 macros while
+# ltmain.sh is still the bundled 2.2.6b script, and install then fails.
+touch -d 1999-01-01 configure.ac
 %configure
 
 %build
