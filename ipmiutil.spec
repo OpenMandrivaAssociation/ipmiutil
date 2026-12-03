@@ -2,7 +2,7 @@
 %define _disable_rebuild_configure 1
 
 %define libmajor 1
-%define libname %mklibname ipmiutil %{libmajor}
+%define libname %mklibname ipmiutil
 
 Name:      ipmiutil
 Version:	3.2.2
@@ -14,7 +14,6 @@ Group:     System/Kernel and hardware
 Source:    http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 Patch0:    ipmiutil-3.2.2-openssl4.patch
 URL:       https://ipmiutil.sourceforge.net/
-Requires:  systemd-units
 BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
@@ -44,7 +43,7 @@ Group:    Development/C
 Summary:  Includes libraries and headers for the ipmiutil package
 
 Provides: ipmiutil-static = %{version}-%{release}
-Requires: %libname = %{version}-%{release}
+Requires: %libname = %{EVRD}
 
 %description devel
 The ipmiutil-devel package contains headers and libraries which are
