@@ -63,6 +63,13 @@ touch -d 1999-01-01 configure.ac
 
 %install
 %make_install
+# The makefile installs the command links into /usr/sbin. %{_sbindir} is
+# /usr/bin on this system, which is where the file list looks.
+if [ "%{_sbindir}" != /usr/sbin ] && [ -d %{buildroot}/usr/sbin ]; then
+	mkdir -p %{buildroot}%{_sbindir}
+	mv -f %{buildroot}/usr/sbin/* %{buildroot}%{_sbindir}/
+	rmdir %{buildroot}/usr/sbin
+fi
 
 %files
 %dir %{_datadir}/%{name}
